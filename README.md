@@ -3,7 +3,7 @@
 **Data Analytics Project | ZHAW**
 
 **Research Question:**  
-Which factors are associated with road accident severity in Switzerland, and what role does the urban-rural classification play?
+What factors are associated with the severity of road traffic accidents involving personal injury in Switzerland, particularly in relation to urban versus rural areas and daytime versus nighttime?
 
 **Hypotheses:**
 
@@ -81,7 +81,7 @@ Open the notebooks from the folder `nootebooks/` (all paths are relative, e.g. `
 ## 1.4 Data Integration
 
 - The data from BFS Municipality was merged (left join) with the traffic accident data on the gde number
-- 89,277 of the 89,544 accidents (2021-2025) could be paired with a BFS municipality; 267 (0.30 %) could not be assigned (municipality codes that do not exist in the BFS file)
+- 89,482 of the 89,544 accidents (2021?2025) have a municipality type. The local BFS export was supplemented for five municipality codes using the [BFS 2020 typology, municipality register as of 1 January 2026](https://www.agvchapp.bfs.admin.ch/de/typologies/results?SelectedTypologies%5B0%5D=HR_GDETYP2020&SnapshotDate=01.01.2026).
 - Added catagorical variable: area_type
 - Added two binäry variables: severe and night
 
@@ -98,11 +98,13 @@ Open the notebooks from the folder `nootebooks/` (all paths are relative, e.g. `
 
 ## 1.7 Data Quality
 
-267 accidents could not be assigned to a BFS municipality. Data loss of 0.30%
+The 62 remaining accidents (0.07%) have codes for special areas without a BFS municipality type. Of these, 60 are in Comunanza Capriasca/Lugano (5394) and two are coded to Thunersee (9073). They remain in SQLite with a missing area type and are excluded from the modelling Parquet. [BFS GEOSTAT boundary documentation](https://dam-api.bfs.admin.ch/hub/api/dam/assets/30487004/master).
 
 ---
 
 # 2. Exploratory Data Analysis (EDA)
+
+The EDA and model results below describe the earlier analysis of 89,277 accidents. The updated Parquet contains 89,482 accidents.
 
 ## 2.1 Dataset Overview
 
